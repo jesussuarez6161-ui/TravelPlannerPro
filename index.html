@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner Pro</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===================== LOADER ===================== -->
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p>Cargando información...</p>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="logo">✈️</span>
+      <h1>Travel Planner Pro</h1>
+    </div>
+
+    <nav class="navbar-nav">
+      <button class="nav-btn active" data-section="dashboard-section">Dashboard</button>
+      <button class="nav-btn" data-section="search-section">Buscar</button>
+      <button class="nav-btn" data-section="favorites-section">Favoritos</button>
+      <button class="nav-btn" data-section="history-section">Historial</button>
+    </nav>
+
+    <div class="navbar-actions">
+      <button id="theme-toggle" class="icon-btn" title="Cambiar tema">🌙</button>
+      <span id="welcome-message" class="welcome-message"></span>
+    </div>
+  </header>
+
+  <!-- ===================== MODAL REGISTRO ===================== -->
+  <div id="register-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>👋 ¡Bienvenido a Travel Planner Pro!</h2>
+      <p>Antes de empezar, cuéntanos un poco sobre ti.</p>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="user-name">Nombre completo</label>
+          <input type="text" id="user-name" required placeholder="Ej: Carlos Pérez" />
+          <span class="error-message" id="error-name"></span>
+        </div>
+        <div class="form-group">
+          <label for="user-email">Correo electrónico</label>
+          <input type="email" id="user-email" required placeholder="Ej: carlos@email.com" />
+          <span class="error-message" id="error-email"></span>
+        </div>
+        <div class="form-group">
+          <label for="user-country">País de residencia</label>
+          <input type="text" id="user-country" required placeholder="Ej: Colombia" />
+          <span class="error-message" id="error-country"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Comenzar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-content">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section id="dashboard-section" class="content-section active">
+      <h2>📊 Dashboard</h2>
+      <p id="dashboard-greeting" class="dashboard-greeting"></p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">🌍</span>
+          <span class="stat-number" id="stat-countries">0</span>
+          <span class="stat-label">Países consultados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-number" id="stat-favorites">0</span>
+          <span class="stat-label">Destinos favoritos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🏛️</span>
+          <span class="stat-number" id="stat-attractions">0</span>
+          <span class="stat-label">Atracciones favoritas</span>
+        </div>
+      </div>
+
+      <div class="dashboard-cta">
+        <p>¿Listo para tu próxima aventura?</p>
+        <button class="btn btn-primary" id="dashboard-search-btn">Buscar un destino</button>
+      </div>
+    </section>
+
+    <!-- ---------- BUSCADOR / RESULTADOS ---------- -->
+    <section id="search-section" class="content-section">
+      <h2>🔎 Buscar destino</h2>
+
+      <div class="search-bar">
+        <input type="text" id="country-search-input" placeholder="Escribe un país... Ej: Japón, Francia, Colombia" />
+        <button id="search-btn" class="btn btn-primary">Buscar</button>
+      </div>
+      <span class="error-message" id="error-search"></span>
+
+      <div id="search-results" class="search-results hidden">
+
+        <!-- Info general del país -->
+        <div class="card country-card" id="country-card">
+          <!-- Se llena dinámicamente -->
+        </div>
+
+        <!-- Clima -->
+        <div class="card weather-card" id="weather-card">
+          <!-- Se llena dinámicamente -->
+        </div>
+
+        <!-- Conversor de moneda -->
+        <div class="card currency-card" id="currency-card">
+          <h3>💱 Conversor de Moneda</h3>
+          <div class="currency-converter">
+            <div class="form-group">
+              <label for="currency-amount">Cantidad</label>
+              <input type="number" id="currency-amount" value="100" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="currency-from">Moneda de origen</label>
+              <select id="currency-from">
+                <option value="COP">COP</option>
+                <option value="USD" selected>USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div class="currency-arrow">➡️</div>
+            <div class="form-group">
+              <label>Moneda de destino</label>
+              <input type="text" id="currency-to" disabled />
+            </div>
+            <button id="convert-btn" class="btn btn-secondary">Convertir</button>
+          </div>
+          <div id="currency-result" class="currency-result"></div>
+        </div>
+
+        <!-- Atracciones turísticas -->
+        <div class="attractions-section">
+          <h3>🏛️ Atracciones Turísticas</h3>
+          <div id="attractions-grid" class="attractions-grid">
+            <!-- Se llena dinámicamente -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---------- FAVORITOS ---------- -->
+    <section id="favorites-section" class="content-section">
+      <h2>⭐ Destinos Favoritos</h2>
+      <div id="favorite-countries-grid" class="favorites-grid">
+        <p class="empty-message">Aún no tienes países favoritos. ¡Busca un destino y agrégalo!</p>
+      </div>
+
+      <h2>🏛️ Atracciones Favoritas</h2>
+      <div id="favorite-attractions-grid" class="attractions-grid">
+        <p class="empty-message">Aún no tienes atracciones favoritas guardadas.</p>
+      </div>
+    </section>
+
+    <!-- ---------- HISTORIAL ---------- -->
+    <section id="history-section" class="content-section">
+      <h2>🕘 Historial de Consultas</h2>
+      <div id="history-list" class="history-list">
+        <p class="empty-message">Aún no has consultado ningún país.</p>
+      </div>
+      <button id="clear-history-btn" class="btn btn-danger">Limpiar historial</button>
+    </section>
+
+  </main>
+
+  <!-- ===================== MODAL DETALLE ATRACCIÓN ===================== -->
+  <div id="attraction-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="close-attraction-modal">✖</button>
+      <div id="attraction-modal-body">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Travel Planner Pro &copy; 2026 - Proyecto Final Diseño Web</p>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="js/storage.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/tourism.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
